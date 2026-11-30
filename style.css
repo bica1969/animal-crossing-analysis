@@ -1,0 +1,220 @@
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f0df;
+  color: #385c4a;
+}
+
+/* HEADER */
+
+header {
+  background-color: #8fc8a9;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+header h1 {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 17px;
+}
+
+/* MAIN CONTENT */
+
+main {
+  max-width: 1000px;
+  margin: 45px auto;
+  padding: 0 20px;
+}
+
+/* CHART CONTAINER */
+
+.chart-section {
+  background-color: #fffdf5;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.chart-section h2 {
+  margin-top: 0;
+  font-size: 24px;
+}
+
+.chart-description {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #526b5c;
+  max-width: 850px;
+}
+
+/* SVG CHART */
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 20px;
+}
+
+.chart-title {
+  font-size: 21px;
+  font-weight: bold;
+  fill: #385c4a;
+}
+
+.category-label {
+  font-size: 15px;
+  fill: #385c4a;
+}
+
+.value-label {
+  font-size: 15px;
+  font-weight: bold;
+  fill: #385c4a;
+}
+
+/* HIGHLIGHT THE TOP RESULT */
+
+.highlighted-value {
+  fill: #b84d2d;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+/* X-AXIS LABEL */
+
+.axis-label {
+  font-size: 14px;
+  font-weight: bold;
+  fill: #385c4a;
+}
+
+/* KEY TAKEAWAY */
+
+.takeaway {
+  background-color: #f3f5eb;
+  border-left: 5px solid #e57b58;
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin-top: 25px;
+}
+
+.takeaway h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #385c4a;
+  font-size: 19px;
+}
+
+.takeaway p {
+  line-height: 1.7;
+  font-size: 16px;
+  margin-bottom: 0;
+}
+
+/* MATCH TAKEAWAY COLOR TO CHAIR BAR */
+
+.chair-result {
+  color: #b84d2d;
+  font-weight: bold;
+}
+
+/* DATA SOURCE */
+
+.data-source {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #777777;
+  font-style: italic;
+}
+
+/* SMALLER SCREEN ADJUSTMENTS */
+
+@media (max-width: 600px) {
+
+  header h1 {
+    font-size: 26px;
+  }
+
+  .chart-section {
+    padding: 18px;
+  }
+
+  .chart-section h2 {
+    font-size: 21px;
+  }
+
+}
+
+/* AXIS GRIDLINES */
+
+.chart-grid line {
+  stroke: #d9e2d8;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+/* X-AXIS NUMBERS */
+
+.tick-labels text {
+  font-size: 13px;
+  fill: #526b5c;
+  text-anchor: middle;
+}
+
+/* AXIS TITLES */
+
+.axis-label {
+  font-size: 14px;
+  font-weight: bold;
+  fill: #385c4a;
+}
+
+/* VISUALIZATION 2: CANVAS */
+
+.canvas-section {
+  margin-top: 35px;
+}
+
+.canvas-container {
+  width: 100%;
+  margin-top: 20px;
+}
+
+#price-chart {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* VISUALIZATION 3: CHART.JS */
+
+.library-section {
+  margin-top: 35px;
+}
+
+.library-chart-container {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  margin-top: 25px;
+}
+
+#purchase-chart {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media (max-width: 600px) {
+  .library-chart-container {
+    height: 450px;
+  }
+}

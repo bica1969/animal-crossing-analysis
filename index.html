@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Crossing Furniture Analysis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Animal Crossing: New Horizons</h1>
+    <p>Furniture Collection & Economy Analysis</p>
+  </header>
+
+  <main>
+    <section class="chart-section">
+
+      <h2>Which Furniture Categories Have the Most Items?</h2>
+
+      <p class="chart-description">
+        This visualization compares the number of unique
+        furniture items across the ten largest furniture
+        categories in Animal Crossing: New Horizons.
+        Different color variations of the same item
+        are counted only once.
+      </p>
+
+      <svg
+        id="furniture-chart"
+        viewBox="0 0 760 570"
+        role="img"
+        aria-label="Horizontal bar chart showing the top ten furniture categories by unique item count">
+
+        <text
+          x="380"
+          y="35"
+          text-anchor="middle"
+          class="chart-title">
+          Top 10 Furniture Categories
+        </text>
+
+        
+<!-- Y-axis title -->
+<text
+  x="28"
+  y="285"
+  text-anchor="middle"
+  transform="rotate(-90 28 285)"
+  class="axis-label">
+  Furniture Categories
+</text>
+
+<!-- X-axis tick marks and gridlines -->
+<g class="chart-grid">
+
+  <line x1="210" y1="55" x2="210" y2="505" />
+  <line x1="300" y1="55" x2="300" y2="505" />
+  <line x1="390" y1="55" x2="390" y2="505" />
+  <line x1="480" y1="55" x2="480" y2="505" />
+  <line x1="570" y1="55" x2="570" y2="505" />
+  <line x1="660" y1="55" x2="660" y2="505" />
+
+</g>
+
+<!-- Bars -->
+<g id="bars"></g>
+
+<!-- X-axis tick labels -->
+<g class="tick-labels">
+  <text x="210" y="515">0</text>
+  <text x="300" y="515">10</text>
+  <text x="390" y="515">20</text>
+  <text x="480" y="515">30</text>
+  <text x="570" y="515">40</text>
+  <text x="660" y="515">50</text>
+</g>
+
+<!-- X-axis title -->
+<text
+  x="435"
+  y="545"
+  text-anchor="middle"
+  class="axis-label">
+  Number of Unique Furniture Items
+</text>
+
+
+      </svg>
+
+      <div class="takeaway">
+        <h3>Key Takeaway</h3>
+
+        <p>
+          <span class="chair-result">
+            Chairs have the largest selection of furniture,
+            with 49 unique items,
+          </span> making them the most represented furniture
+          category in Animal Crossing: New Horizons.
+        </p>
+      </div>
+
+      <p class="data-source">
+        Source: Nook Plaza Animal Crossing: New Horizons
+        Dataset (Kaggle) | housewares.csv
+      </p>
+
+    </section>
+
+<!-- VISUALIZATION 2: CANVAS -->
+
+<section class="chart-section canvas-section">
+
+  <h2>Do DIY Furniture Items Sell for More Bells?</h2>
+
+  <p class="chart-description">
+    This visualization compares the average selling price
+    of DIY and non-DIY furniture in Animal Crossing:
+    New Horizons. Each unique furniture item is counted
+    only once, regardless of its color variations.
+  </p>
+
+  <div class="canvas-container">
+    <canvas
+      id="price-chart"
+      width="760"
+      height="510"
+      role="img"
+      aria-label="Bar chart showing DIY furniture averaging 6061 Bells and non-DIY furniture averaging 4653 Bells">
+    </canvas>
+  </div>
+
+  <div class="takeaway">
+    <h3>Key Takeaway</h3>
+    <p>
+      <span class="chair-result">
+        DIY furniture sells for approximately 1,408
+        more Bells on average
+      </span>
+      than non-DIY furniture.
+    </p>
+  </div>
+
+  <p class="data-source">
+    Source: Nook Plaza Animal Crossing: New Horizons
+    Dataset (Kaggle) | housewares.csv
+  </p>
+
+</section>
+
+<!-- VISUALIZATION 3: CHART.JS -->
+
+<section class="chart-section library-section">
+
+  <h2>Which Furniture Categories Cost the Most?</h2>
+
+  <p class="chart-description">
+    This visualization compares average purchase prices
+    across the ten most expensive furniture categories
+    in Animal Crossing: New Horizons. Only categories
+    with at least five unique purchasable items are
+    included. Items marked NFS (not for sale) are excluded.
+  </p>
+
+  <div class="library-chart-container">
+    <canvas
+      id="purchase-chart"
+      role="img"
+      aria-label="Bar chart comparing average furniture purchase prices across ten categories">
+    </canvas>
+  </div>
+
+  <div class="takeaway">
+    <h3>Key Takeaway</h3>
+    <p>
+      <span class="chair-result">
+        Kitchen furniture has the highest average
+        purchase price at 89,360 Bells,
+      </span>
+      making it the most expensive category
+      among those compared.
+    </p>
+  </div>
+
+  <p class="data-source">
+    Source: Nook Plaza Animal Crossing: New Horizons
+    Dataset (Kaggle) | housewares.csv
+  </p>
+
+</section>
+
+  </main>
+
+  <script>
+
+    // Unique furniture counts from housewares.csv.
+    // Each distinct Name is counted once per Tag.
+
+    const data = [
+      ["Chair", 49],
+      ["Table", 45],
+      ["Bed", 28],
+      ["Japanese Style", 22],
+      ["Musical Instrument", 22],
+      ["Sports", 21],
+      ["Sofa", 18],
+      ["Lamp", 18],
+      ["Chest", 18],
+      ["Plants", 17]
+    ];
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const bars = document.getElementById("bars");
+
+    function addSVG(type, attributes, text) {
+      const element = document.createElementNS(svgNS, type);
+
+      for (const key in attributes) {
+        element.setAttribute(key, attributes[key]);
+      }
+
+      if (text !== undefined) {
+        element.textContent = text;
+      }
+
+      bars.appendChild(element);
+    }
+
+    data.forEach((item, index) => {
+
+      const [category, count] = item;
+      const y = 65 + index * 44;
+
+      // Highlight only the highest-ranking category.
+
+      let barColor = "#82b89b";
+
+      if (category === "Chair") {
+        barColor = "#e57b58";
+      }
+
+      // Category label
+
+      addSVG("text", {
+        x: 190,
+        y: y + 19,
+        "text-anchor": "end",
+        class: "category-label"
+      }, category);
+
+      // Horizontal bar
+
+      addSVG("rect", {
+        x: 210,
+        y: y,
+        width: count * 9,
+        height: 27,
+        rx: 7,
+        fill: barColor
+      });
+
+      // Numerical result
+
+      addSVG("text", {
+        x: 220 + count * 9,
+        y: y + 19,
+        class: category === "Chair"
+          ? "value-label highlighted-value"
+          : "value-label"
+      }, count);
+
+    });
+
+  </script>
+
+<script>
+
+  // VISUALIZATION 2: CANVAS
+  // Average Sell price per unique furniture Name.
+
+  const canvas = document.getElementById("price-chart");
+  const ctx = canvas.getContext("2d");
+
+  const priceData = [
+    {
+      name: "DIY",
+      average: 6060.53,
+      color: "#e57b58"
+    },
+    {
+      name: "Non-DIY",
+      average: 4652.65,
+      color: "#82b89b"
+    }
+  ];
+
+  function drawPriceChart() {
+
+    // Clear the canvas before drawing.
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const chartLeft = 115;
+    const chartTop = 65;
+    const chartBottom = 420;
+    const chartHeight = chartBottom - chartTop;
+    const maxPrice = 7000;
+
+    // Chart title
+    ctx.fillStyle = "#385c4a";
+    ctx.font = "bold 21px Arial";
+    ctx.textAlign = "center";
+
+    ctx.fillText(
+      "Average Furniture Selling Prices",
+      380, 35
+    );
+
+    // Y-axis gridlines and price labels
+    for (let price = 0; price <= maxPrice; price += 1000) {
+
+      const y = chartBottom -
+        (price / maxPrice) * chartHeight;
+
+      ctx.beginPath();
+      ctx.strokeStyle = "#d9e2d8";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+
+      ctx.moveTo(chartLeft, y);
+      ctx.lineTo(700, y);
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#526b5c";
+      ctx.font = "13px Arial";
+      ctx.textAlign = "right";
+
+      ctx.fillText(
+        price.toLocaleString(),
+        chartLeft - 15,
+        y + 5
+      );
+    }
+
+    // Y-axis title
+    ctx.save();
+    ctx.translate(28, 245);
+    ctx.rotate(-Math.PI / 2);
+
+    ctx.fillStyle = "#385c4a";
+    ctx.font = "bold 14px Arial";
+    ctx.textAlign = "center";
+
+    ctx.fillText("Average Selling Price (Bells)", 0, 0);
+
+    ctx.restore();
+
+    // Draw bars
+    const barWidth = 145;
+    const barPositions = [215, 475];
+
+    priceData.forEach((item, index) => {
+
+      const barHeight =
+        (item.average / maxPrice) * chartHeight;
+
+      const x = barPositions[index];
+      const y = chartBottom - barHeight;
+
+      // Colored bar
+      ctx.fillStyle = item.color;
+      ctx.fillRect(x, y, barWidth, barHeight);
+
+      // Value above bar
+      ctx.fillStyle = index === 0
+        ? "#b84d2d"
+        : "#385c4a";
+
+      ctx.font = "bold 17px Arial";
+      ctx.textAlign = "center";
+
+      ctx.fillText(
+        Math.round(item.average).toLocaleString(),
+        x + barWidth / 2,
+        y - 14
+      );
+
+      // Category name
+      ctx.fillStyle = "#385c4a";
+      ctx.font = "bold 15px Arial";
+
+      ctx.fillText(
+        item.name,
+        x + barWidth / 2,
+        chartBottom + 25
+      );
+
+    });
+
+    // X-axis title
+    ctx.fillStyle = "#385c4a";
+    ctx.font = "bold 14px Arial";
+    ctx.textAlign = "center";
+
+    ctx.fillText(
+      "Furniture Type",
+      410,
+      490
+    );
+  }
+
+  drawPriceChart();
+
+</script>
+
+<!-- Load Chart.js library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+<script>
+
+  // VISUALIZATION 3: CHART.JS
+  // Average Buy price per unique furniture Name.
+  // Excludes NFS items and categories with fewer
+  // than five unique purchasable furniture items.
+
+  const purchaseData = [
+    { category: "Kitchen", average: 89360 },
+    { category: "Bathtub", average: 64760 },
+    { category: "Japanese Style", average: 63006.67 },
+    { category: "Musical Instrument", average: 54841.18 },
+    { category: "Toy", average: 26200 },
+    { category: "Home Appliances", average: 17536.36 },
+    { category: "Sports", average: 17261.11 },
+    { category: "Chest", average: 9600 },
+    { category: "Table", average: 9215 },
+    { category: "Desk", average: 6377.78 }
+  ];
+
+  
+const purchaseCanvas =
+  document.getElementById("purchase-chart");
+
+// Display the highest value above the Kitchen bar
+const highestPriceLabel = {
+  id: "highestPriceLabel",
+
+  afterDatasetsDraw(chart) {
+    const ctx = chart.ctx;
+    const bar = chart.getDatasetMeta(0).data[0];
+
+    if (!bar) return;
+
+    ctx.save();
+
+    ctx.fillStyle = "#b84d2d";
+    ctx.font = "bold 17px Arial";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+
+    ctx.fillText(
+      "89,360",
+      bar.x,
+      bar.y - 10
+    );
+
+    ctx.restore();
+  }
+};
+
+new Chart(purchaseCanvas, {
+
+
+    type: "bar",
+
+    data: {
+      labels: purchaseData.map(item => item.category),
+
+      datasets: [{
+        label: "Average Purchase Price (Bells)",
+
+        data: purchaseData.map(item => item.average),
+
+        backgroundColor: purchaseData.map(item =>
+          item.category === "Kitchen"
+            ? "#e57b58"
+            : "#82b89b"
+        ),
+
+        borderRadius: 6,
+        borderSkipped: false,
+        barPercentage: 0.7,
+        categoryPercentage: 0.8
+      }]
+    },
+
+    
+options: {
+  responsive: true,
+  maintainAspectRatio: false,
+
+  // Disable all hover and click interactions
+  events: [],
+
+  
+plugins: {
+  legend: {
+    display: false
+  },
+
+  tooltip: {
+    enabled: false
+  },
+
+  title: {
+
+          display: true,
+          text: "Average Purchase Price by Category",
+          color: "#385c4a",
+          font: {
+            size: 21,
+            weight: "bold"
+          },
+          padding: {
+            bottom: 25
+          }
+        },
+
+        tooltip: {
+          backgroundColor: "#385c4a",
+          padding: 12,
+
+          callbacks: {
+            label: function(context) {
+              return "Average Price: " +
+                Math.round(context.parsed.y)
+                  .toLocaleString() + " Bells";
+            }
+          }
+        }
+      },
+
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: "Furniture Category",
+            color: "#385c4a",
+            font: {
+              size: 14,
+              weight: "bold"
+            }
+          },
+
+          ticks: {
+            color: "#385c4a",
+            maxRotation: 45,
+            minRotation: 45
+          },
+
+          grid: {
+            display: false
+          }
+        },
+
+        y: {
+          beginAtZero: true,
+          max: 100000,
+
+          title: {
+            display: true,
+            text: "Average Purchase Price (Bells)",
+            color: "#385c4a",
+            font: {
+              size: 14,
+              weight: "bold"
+            }
+          },
+
+          ticks: {
+            stepSize: 20000,
+            color: "#526b5c",
+
+            callback: function(value) {
+              return value.toLocaleString();
+            }
+          },
+
+          grid: {
+            color: "#d9e2d8",
+            borderDash: [4, 4]
+          }
+        }
+      
+      }
+    },
+
+    plugins: [highestPriceLabel]
+  });
+
+</script>
+
+
+
+
+</body>
+</html>
